@@ -1,0 +1,11 @@
+Model Information:
+* title:	Realistic Patrick Star
+* source:	https://sketchfab.com/3d-models/realistic-patrick-star-ac5fd3f65d594a2cabb4b0551c9e655c
+* author:	Malaya Yu (https://sketchfab.com/malayayu)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Realistic Patrick Star" (https://sketchfab.com/3d-models/realistic-patrick-star-ac5fd3f65d594a2cabb4b0551c9e655c) by Malaya Yu (https://sketchfab.com/malayayu) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

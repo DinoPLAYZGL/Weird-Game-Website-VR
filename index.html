@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://unpkg.com/aframe-event-set-component@^4.0.0/dist/aframe-event-set-component.min.js"></script>
+    <script src="https://unpkg.com/aframe-animation-component@4.0.0/dist/aframe-animation-component.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.1.0/dist/aframe-physics-system.js"></script>
+    <script src="https://unpkg.com/super-hands@2.0.2/dist/super-hands.min.js"></script>
+    <script src="https://cdn.rawgit.com/donmccurdy/aframe-extras/v3.13.1/dist/aframe-extras.min.js"></script>
+    <title>Skib</title>
+</head>
+<body>
+    <a-assets>
+        <a-asset id="squidy" src="Models/squidward_spongebob/scene.gltf"></a-asset>
+        <a-asset id="bigsquidy" src="Models/handsome_squidward/scene.gltf"></a-asset>
+
+        <a-asset id="sponge" src="Models/spongebob_squarepants/scene.gltf"></a-asset>
+        <a-asset id="spongescream" src="Models/cursed_spongebob_popsicle_cult/scene.gltf"></a-asset>
+        <a-asset id="hihowareya" src="Sounds/SpongeBob Hi How Are Ya - Free Sound Effect.mp3"></a-asset>
+        <a-asset id="spongeyelling" src="Sounds/Spongebob scream sound effect.mp3"></a-asset>
+
+        <a-asset id="patrick" src="Models/patrick_star_spongebob/scene.gltf"></a-asset>
+        <a-asset id="patrickscream" src="Models/realistic_patrick_star/scene.gltf"></a-asset>
+        <a-asset id="gigle" src="Sounds/Patricks epic laugh.mp3"></a-asset>
+        <a-asset id="patrickyelling" src="Sounds/Patrick scream - sound effect.mp3"></a-asset>
+
+
+
+        <a-asset id="squidyHouse" src="Models/squidwards_house/scene.gltf"></a-asset>
+
+        <a-asset id="background" src="Sounds/Spongebob Music - Background Music (HD).mp3"></a-asset>
+        <a-asset id="Song" src="Sounds/Beanos Theme Song [LYRICS].mp3"></a-asset>
+    </a-assets>
+
+    <a-scene background="color: #FAFAFA">
+        <a-entity position="0 1.6 5">
+            <a-camera>
+                <a-cursor></a-cursor>
+            </a-camera>
+        </a-entity>
+
+        <a-sky color="#ECECEC"></a-sky>
+
+        <a-sound id="backgroundmusicrly" src="#background" autoplay="true" loop="true" volume="1"></a-sound>
+
+        <a-entity gltf-model="#squidyHouse" scale="0.1 0.1 0.1" position="17.5 -3 -30" rotation="0 -90 0"></a-entity>
+
+        <a-entity id="skib" gltf-model="#squidy" scale="0.01 0.01 0.01" position="0 0 -5"
+        animation__rotate="property: rotation; to: 0 360 0; loop: true; dur: 5000; easing:linear"
+        animation__jump="property: position; to: 0 3 -5; loop: true; dir: alternate; dur: 1500; easing:easeInOutCubic"
+        sound="src:#Song; volume: 5;">
+        </a-entity>
+        <a-entity id="title" text="value: Don't touch Squidward!; color: #000000" scale="50 50" position="13 8 -5"></a-entity>
+
+        <a-entity id="spongebob" gltf-model="#sponge" position="15 -3 1" rotation="0 -45 0" scale="2 2 2"></a-entity>
+        <a-sound id="hi1" src="#hihowareya" position="15 -3 1" volume="2"></a-sound>
+        <a-sound id="scream1" src="#spongeyelling" position="15 -3 1" volume="15"></a-sound>
+
+        <a-entity id="patrickstar" gltf-model="#patrick" position="-15 0 1" rotation="0 45 0" scale="0.03 0.03 0.03"></a-entity>
+        <a-sound id="hi2" src="#gigle" position="-15 -3 1" volume="7"></a-sound>
+        <a-sound id="scream2" src="#patrickyelling" position="-15 -3 1" volume="15"></a-sound>
+
+    </a-scene>
+
+    <script>
+        var Value = 0
+
+        document.querySelector('#skib').addEventListener('click', function () {
+          let model = this;
+
+          let anim = model.getAttribute('animation__rotate');
+          let anima = model.getAttribute('animation__jump');
+
+          let name = document.querySelector('#title')
+          let BackgroundMusic = document.querySelector("#backgroundmusicrly")
+
+          if (anim && anima) {
+
+            Value = Value + 1
+
+            name.setAttribute('text','value: told you...; color: #000000')
+            name.setAttribute('position','19.5 8 -1')
+
+            model.removeAttribute('animation__rotate');
+            model.removeAttribute('animation__jump');
+
+            model.setAttribute('gltf-model', '#bigsquidy');
+
+            model.setAttribute('scale', '3 3 3');
+            model.setAttribute('position', '0.01 -2 2');
+            model.setAttribute('rotation', '12.5 0 0');
+
+            model.setAttribute('animation__side', 'property: position; to: -0.01 -2 2; loop: true;dir: alternate; dur: 50; easing:easeInOutCubic');
+            model.setAttribute('animation__updown', 'property: rotation; to: 5 0 0; loop: true; dir: alternate; dur: 1000; easing:easeInOutCubic');
+
+            model.components.sound.playSound();
+            BackgroundMusic.components.sound.stopSound();
+
+            model.components.sound.el.addEventListener('sound-ended', function resetState() {
+
+                Value = Value - 1
+
+                name.setAttribute('text',"value: Don't touch Squidward!; color: #000000")
+                name.setAttribute('position','13 8 -5')
+
+                model.removeAttribute('animation__side')
+                model.removeAttribute('animation__updown')
+
+                model.setAttribute('scale', '0.01 0.01 0.01');
+                model.setAttribute('position', '0 0 -5');
+                model.setAttribute('rotation', '0 0 0');
+
+                model.setAttribute('animation__rotate', 'property: rotation; to: 0 360 0; loop: true; dur: 5000; easing:linear');
+                model.setAttribute('animation__jump', 'property: position; to: 0 3 -5; loop: true; dir: alternate; dur: 1500; easing:easeInOutCubic');
+
+                model.setAttribute('gltf-model', '#squidy');
+
+                BackgroundMusic.components.sound.playSound();
+            });
+          }
+        });
+
+        document.querySelector('#spongebob').addEventListener('click', function () {
+          let model = this;
+
+          let hi = document.querySelector("#hi1");
+          let scream = document.querySelector("#scream1");
+
+          if (Value != 1) {
+            hi.components.sound.playSound();
+          }else{
+            model.setAttribute('animation__rotate', 'property: rotation; to: 0 360 0; loop: true; dur: 500; easing:linear');
+
+            model.setAttribute('gltf-model', '#spongescream');
+            model.setAttribute('scale','0.05 0.05 0.05')
+            
+            scream.components.sound.playSound();
+
+            scream.components.sound.el.addEventListener('sound-ended', function resetState(){
+                model.removeAttribute('animation__rotate');
+
+                model.setAttribute('scale','2 2 2')
+                model.setAttribute('gltf-model', '#sponge');
+                model.setAttribute('rotation', '0 -45 0');
+            });
+          }
+        });
+
+        document.querySelector('#patrickstar').addEventListener('click', function () {
+          let model = this;
+
+          let hi = document.querySelector("#hi2");
+          let scream = document.querySelector("#scream2");
+
+          if (Value != 1) {
+            hi.components.sound.playSound();
+          }else{
+            model.setAttribute('animation__rotate', 'property: rotation; to: 0 360 0; loop: true; dur: 500; easing:linear');
+
+            model.setAttribute('gltf-model', '#patrickscream');
+            model.setAttribute('scale','2 2 2');
+            model.setAttribute('position', '-15 -3 1');
+            
+            scream.components.sound.playSound();
+
+            scream.components.sound.el.addEventListener('sound-ended', function resetState(){
+                model.removeAttribute('animation__rotate');
+
+                model.setAttribute('position', '-15 0 1');
+                model.setAttribute('scale','0.03 0.03 0.03')
+                model.setAttribute('gltf-model', '#patrick');
+                model.setAttribute('rotation', '0 45 0');
+            });
+          }
+        });
+    </script>
+
+</body>
+</html>
